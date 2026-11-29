@@ -1,25 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My First File</title>
-    <style>
-      body {
-        background-color: rgb(4, 141, 20);
-        color: rgb(144, 16, 37);
-      }
-    </style>
-  </head>
-  <body>
-    <h1>Hello, world!</h1>
-  
-    <p>This is my page on how to care for kittens and pups to the best of my knowledge. Let's dive right in!</p>
-    <img src="https://www.padoniavets.com/sites/default/files/field/image/cats-and-dogs.jpg" alt="A beagle puppy and a small gray kitten sit side by side in a woven basket lined with colorful striped cloth, with a soft green garden and flowers in the background. The puppy looks forward with bright eyes and a gentle expression, while the kitten faces the camera with a curious gaze. The scene feels warm, playful, and comforting in a sunny outdoor setting." />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Helpful tips for caring for kittens and puppies.">
+  <title>Kitten and Puppy Care</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; line-height: 1.6; background: #f4f8f4; color: #26352b; }
+    header { background: #176b3a; color: white; padding: 1.25rem; }
+    header h1 { margin: 0 0 .5rem; }
+    .nav-toggle { padding: .65rem 1rem; border: 2px solid white; border-radius: 6px; background: white; color: #174d2e; font-weight: bold; cursor: pointer; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+    nav a { color: white; font-weight: bold; }
+    main { max-width: 900px; margin: auto; padding: 1.25rem; }
+    section { background: white; padding: 1.25rem; margin: 1rem 0; border-radius: 10px; box-shadow: 0 2px 8px #00000012; }
+    img { display: block; width: 100%; max-width: 620px; height: auto; border-radius: 10px; }
+    label { display: block; margin-top: .8rem; font-weight: bold; }
+    input, textarea { display: block; width: 100%; max-width: 520px; padding: .7rem; margin-top: .25rem; border: 1px solid #68756b; border-radius: 5px; font: inherit; }
+    button { font: inherit; }
+    .action { margin-top: .8rem; padding: .7rem 1rem; border: 0; border-radius: 5px; background: #176b3a; color: white; cursor: pointer; }
+    .error { color: #a00020; font-weight: bold; }
+    .success { color: #176b3a; font-weight: bold; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid #e09b20; outline-offset: 3px; }
+    @media (max-width: 600px) { nav ul { flex-direction: column; gap: .5rem; } }
+  </style>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Kitten and Puppy Care</h1>
+    <p>Simple ways to help your furry friends stay happy and healthy.</p>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">☰ Menu</button>
+    <nav id="main-nav" hidden aria-label="Main navigation">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#pet-facts">Pet fact</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <br /><br />
+  <main>
+    <section id="home">
+      <h2>Welcome!</h2>
+      <p>This page shares ways to care for kittens and puppies. Let's dive right in!</p>
+      <img src="https://www.padoniavets.com/sites/default/files/field/image/cats-and-dogs.jpg" alt="A beagle puppy and a gray kitten sitting side by side in a basket.">
+      <h3>Basic pet-care reminders</h3>
+      <ul>
+        <li>Provide fresh, clean water every day.</li>
+        <li>Give your pet a safe and comfortable place to rest.</li>
+        <li>Make time for play, exercise, and regular veterinary checkups.</li>
+      </ul>
+    </section>
 
-    <p>If you look down below you will see two tabs that you can click one for us kittens. There is even one for us pups. So click on whoever you prefer as your furry sidekick and learn more. If your not sure and what to just browse your welcome to do that as well. </p>
-    <script src="script.js" defer></script>
-  </body>
+    <section id="pet-facts">
+      <h2>Fun pet fact</h2>
+      <p id="fact-status" aria-live="polite">Press the button to load a random cat fact.</p>
+      <button class="action" id="fact-button" type="button">Get a cat fact</button>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <p>Have a question about caring for a pet? Send a message below.</p>
+      <form id="contact-form" novalidate>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+        <p class="error" id="name-error"></p>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+        <p class="error" id="email-error"></p>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+        <p class="error" id="message-error"></p>
+
+        <button class="action" type="submit">Send message</button>
+        <p id="form-status" class="success" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer style="text-align:center;padding:1.5rem;background:#176b3a;color:white;">
+    <p>Made with care for pets and their people.</p>
+  </footer>
+</body>
 </html>
