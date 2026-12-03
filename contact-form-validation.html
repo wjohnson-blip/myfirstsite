@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Form with JavaScript Validation</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; font-family: Arial, sans-serif; background: #f3f4f6; color: #1f2937; }
+    .container { max-width: 540px; margin: 24px auto; padding: 28px; background: #fff; border-radius: 12px; box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+    h1, h2 { text-align: center; }
+    label { display: block; margin: 16px 0 6px; font-weight: 700; }
+    input, textarea { width: 100%; padding: 11px; border: 1px solid #9ca3af; border-radius: 6px; font: inherit; }
+    textarea { min-height: 110px; resize: vertical; }
+    input:focus, textarea:focus { outline: 3px solid #bfdbfe; border-color: #2563eb; }
+    button { margin-top: 18px; padding: 12px 18px; border: 0; border-radius: 6px; background: #2563eb; color: white; font-size: 1rem; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    .error { display: block; min-height: 18px; margin-top: 4px; color: #b91c1c; font-size: .9rem; }
+    #success { color: #166534; }
+    #api-result { margin-top: 14px; padding: 14px; background: #f3f4f6; border-radius: 6px; overflow-wrap: anywhere; }
+    hr { margin: 28px 0; border: 0; border-top: 1px solid #d1d5db; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Contact Us</h1>
+    <p>Complete the form below. All fields are required.</p>
+    <form id="contactForm" novalidate>
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="nameError">
+      <span class="error" id="nameError"></span>
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="emailError">
+      <span class="error" id="emailError"></span>
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" autocomplete="tel" required aria-describedby="phoneError">
+      <span class="error" id="phoneError"></span>
+      <label for="message">Your Message</label>
+      <textarea id="message" name="message" required aria-describedby="messageError"></textarea>
+      <span class="error" id="messageError"></span>
+      <p id="success" role="status" aria-live="polite"></p>
+      <button type="submit">Submit Form</button>
+    </form>
+    <hr>
+    <h2>Bonus: Public API</h2>
+    <p>Click the button to load a sample post from a free public API.</p>
+    <button type="button" id="apiButton">Get Sample Post</button>
+    <div id="api-result" aria-live="polite">API information will appear here.</div>
+  </main>
+  <script>
+    const form = document.querySelector("#contactForm");
+    const fields = ["name", "email", "phone", "message"];
+    function showError(field, message) {
+      document.querySelector(`#${field}Error`).textContent = message;
+      document.querySelector(`#${field}`).setAttribute("aria-invalid", "true");
+    }
+    function clearError(field) {
+      document.querySelector(`#${field}Error`).textContent = "";
+      document.querySelector(`#${field}`).removeAttribute("aria-invalid");
+    }
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      let isValid = true;
+      const name = document.querySelector("#name").value.trim();
+      const email = document.querySelector("#email").value.trim();
+      const phone = document.querySelector("#phone").value.trim();
+      const message = document.querySelector("#message").value.trim();
+      document.querySelector("#success").textContent = "";
+      fields.forEach(clearError);
+      if (!name) { showError("name", "Please enter your name."); isValid = false; }
+      if (!email) { showError("email", "Please enter your email address."); isValid = false; }
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError("email", "Please enter a valid email address."); isValid = false; }
+      if (!phone) { showError("phone", "Please enter your phone number."); isValid = false; }
+      if (!message) { showError("message", "Please enter a message."); isValid = false; }
+      if (isValid) {
+        document.querySelector("#success").textContent = "Your form passed validation successfully!";
+        form.reset();
+        fields.forEach(clearError);
+      }
+    });
+    fields.forEach(function(field) {
+      const input = document.querySelector(`#${field}`);
+      input.addEventListener("input", function() {
+        clearError(field);
+        document.querySelector("#success").textContent = "";
+      });
+    });
+    document.querySelector("#apiButton").addEventListener("click", function() {
+      const result = document.querySelector("#api-result");
+      result.textContent = "Loading sample post...";
+      fetch("https://jsonplaceholder.typicode.com/posts/1")
+        .then(function(response) {
+          if (!response.ok) throw new Error("The API request failed.");
+          return response.json();
+        })
+        .then(function(data) {
+          const heading = document.createElement("h3");
+          const paragraph = document.createElement("p");
+          heading.textContent = data.title;
+          paragraph.textContent = data.body;
+          result.replaceChildren(heading, paragraph);
+        })
+        .catch(function(error) {
+          result.textContent = "Sorry, the sample post could not be loaded. Please try again.";
+          console.error(error);
+        });
+    });
+  </script>
+</body>
+</html>
