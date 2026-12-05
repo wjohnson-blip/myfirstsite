@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Web development and information technology coursework projects.">
+  <title>Projects | Student Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"><div class="nav-wrap">
+    <a class="brand" href="index.html">My Portfolio<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation"><ul>
+      <li><a href="index.html">Home</a></li><li><a aria-current="page" href="projects.html">Projects</a></li><li><a href="about.html">About</a></li>
+    </ul></nav>
+  </div></header>
+  <main id="main">
+    <section class="page-heading"><p class="eyebrow">My work</p><h1>Projects & practice</h1><p>Here are examples of the skills I am developing through class assignments and hands-on practice. I will continue adding to this page as I complete more work.</p></section>
+    <section class="section" aria-labelledby="project-list-heading">
+      <h2 id="project-list-heading">Coursework highlights</h2>
+      <div class="filter-row" aria-label="Filter projects">
+        <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All projects</button>
+        <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web development</button>
+        <button class="filter-button" type="button" data-filter="javascript" aria-pressed="false">JavaScript</button>
+      </div>
+      <p id="filter-status" class="visually-hidden" aria-live="polite">Showing all projects.</p>
+      <div class="card-grid project-grid">
+        <article class="info-card project-card" data-category="web"><p class="tag">Web development</p><h3>Multi-page website</h3><p>A website built with linked HTML pages, consistent navigation, semantic sections, and a shared visual style.</p><p class="project-note">Skills: HTML structure, links, page organization</p></article>
+        <article class="info-card project-card" data-category="web"><p class="tag">Web development</p><h3>Responsive layout</h3><p>A page layout practice project using CSS Flexbox or Grid and breakpoints for phone, tablet, and desktop screens.</p><p class="project-note">Skills: CSS, responsive design, layout</p></article>
+        <article class="info-card project-card" data-category="javascript"><p class="tag">JavaScript</p><h3>Form validation</h3><p>A contact form that checks required information, gives clear feedback, and helps visitors correct mistakes without reloading the page.</p><p class="project-note">Skills: DOM selection, events, validation</p></article>
+        <article class="info-card project-card" data-category="javascript"><p class="tag">JavaScript</p><h3>Interactive page features</h3><p>Small browser interactions that respond to clicks and update page content to make a website easier to use.</p><p class="project-note">Skills: querySelector, addEventListener, DOM updates</p></article>
+      </div>
+    </section>
+    <section class="callout"><div><p class="eyebrow">Always learning</p><h2>More work will be added as I grow.</h2></div><a class="button button-light" href="about.html">About me</a></section>
+  </main>
+  <footer class="site-footer"><p>Student Portfolio · Built with HTML, CSS, and JavaScript</p></footer>
+</body>
+</html>
