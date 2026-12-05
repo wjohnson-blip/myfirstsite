@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An information technology student portfolio featuring coursework, projects, and career goals.">
+  <title>Home | Student Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="Student portfolio home">My Portfolio<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a aria-current="page" href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <p class="eyebrow">Information Technology Student</p>
+      <h1>Learning today.<br><span>Building for tomorrow.</span></h1>
+      <p class="hero-copy">Welcome to my student portfolio. I am building my skills in technology, web development, and problem-solving one project at a time.</p>
+      <div class="button-row">
+        <a class="button button-primary" href="projects.html">Explore my projects</a>
+        <a class="button button-outline" href="about.html">Get to know me</a>
+      </div>
+    </section>
+    <section class="section intro-grid" aria-labelledby="focus-heading">
+      <div>
+        <p class="eyebrow">My focus</p>
+        <h2 id="focus-heading">Growing my skills with purpose</h2>
+      </div>
+      <div>
+        <p>I am working toward an associate degree and a future in information technology. My goal is to keep learning, practice what I learn, and create work that shows my progress.</p>
+        <p>I enjoy reading, writing, and spending time on the computer. Those interests help me stay curious and keep exploring new ideas.</p>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="skills-heading">
+      <p class="eyebrow">What I am learning</p>
+      <h2 id="skills-heading">Skills in progress</h2>
+      <div class="card-grid">
+        <article class="info-card"><h3>HTML</h3><p>Creating organized web pages with meaningful structure and semantic elements.</p></article>
+        <article class="info-card"><h3>CSS</h3><p>Styling pages with layout, spacing, color, and responsive design.</p></article>
+        <article class="info-card"><h3>JavaScript</h3><p>Adding useful interactions and learning how to make web pages respond to people.</p></article>
+      </div>
+    </section>
+    <section class="callout">
+      <div><p class="eyebrow">Take a look around</p><h2>Every project is a step forward.</h2></div>
+      <a class="button button-light" href="projects.html">View project work</a>
+    </section>
+  </main>
+  <footer class="site-footer"><p>Student Portfolio · Built with HTML, CSS, and JavaScript</p></footer>
+</body>
+</html>
