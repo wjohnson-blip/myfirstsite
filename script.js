@@ -1,114 +1,107 @@
-// Milestone 3 JavaScript: accessible DOM interaction, form validation, and API fetch.
+// Accessible mobile navigation menu
+const menuButton = document.querySelector(".menu-toggle");
+const siteNav = document.querySelector("#site-nav");
 
-// 1. DOM interaction: open and close the navigation without reloading the page.
-const menuButton = document.querySelector(".nav-toggle");
-const navigation = document.querySelector("#main-nav");
-
-menuButton.addEventListener("click", () => {
-  const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
-  menuButton.setAttribute("aria-expanded", String(!isExpanded));
-  navigation.hidden = isExpanded;
-});
-
-// Close the menu after a navigation link is selected.
-navigation.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navigation.hidden = true;
-    menuButton.setAttribute("aria-expanded", "false");
+if (menuButton && siteNav) {
+  menuButton.addEventListener("click", () => {
+    const expanded = menuButton.getAttribute("aria-expanded") === "true";
+    menuButton.setAttribute("aria-expanded", String(!expanded));
+    siteNav.classList.toggle("is-open", !expanded);
   });
-});
 
-// 2. Contact form validation: show errors in the page and clear them as fields are corrected.
-const contactForm = document.querySelector("#contact-form");
-const fields = [
-  {
-    input: document.querySelector("#name"),
-    error: document.querySelector("#name-error"),
-    message: "Please enter your name."
-  },
-  {
-    input: document.querySelector("#email"),
-    error: document.querySelector("#email-error"),
-    message: "Please enter a valid email address."
-  },
-  {
-    input: document.querySelector("#message"),
-    error: document.querySelector("#message-error"),
-    message: "Please enter a message."
-  }
-];
+  siteNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      menuButton.setAttribute("aria-expanded", "false");
+      siteNav.classList.remove("is-open");
+    });
+  });
 
-function validateField(field) {
-  const value = field.input.value.trim();
-  let errorMessage = "";
-
-  if (value === "") {
-    errorMessage = field.input.id === "email"
-      ? "Please enter your email address."
-      : field.message;
-  } else if (field.input.type === "email" && !field.input.validity.valid) {
-    errorMessage = "Please enter a valid email address.";
-  }
-
-  field.error.textContent = errorMessage;
-  field.input.setAttribute("aria-invalid", String(errorMessage !== ""));
-  return errorMessage === "";
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      menuButton.setAttribute("aria-expanded", "false");
+      siteNav.classList.remove("is-open");
+      menuButton.focus();
+    }
+  });
 }
 
-// Clear each field's error as soon as the user corrects it.
-fields.forEach((field) => {
-  field.input.addEventListener("input", () => {
-    validateField(field);
-    document.querySelector("#form-status").textContent = "";
+// Project category filter on the Projects page
+const filterButtons = document.querySelectorAll(".filter-button");
+const projectCards = document.querySelectorAll(".project-card");
+const filterStatus = document.querySelector("#filter-status");
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const selectedFilter = button.dataset.filter;
+    let visibleCount = 0;
+
+    filterButtons.forEach((item) => {
+      const selected = item === button;
+      item.classList.toggle("active", selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
+
+    projectCards.forEach((card) => {
+      const show = selectedFilter === "all" || card.dataset.category === selectedFilter;
+      card.hidden = !show;
+      if (show) visibleCount += 1;
+    });
+
+    if (filterStatus) {
+      filterStatus.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? "project" : "projects"}.`;
+    }
   });
 });
 
-contactForm.addEventListener("submit", (event) => {
-  event.preventDefault();
+// Contact form validation on the About & Contact page
+const contactForm = document.querySelector("#contact-form");
 
-  const formIsValid = fields.map(validateField).every(Boolean);
+if (contactForm) {
+  const fields = [
+    { input: document.querySelector("#name"), error: document.querySelector("#name-error"), empty: "Please enter your name." },
+    { input: document.querySelector("#email"), error: document.querySelector("#email-error"), empty: "Please enter your email address." },
+    { input: document.querySelector("#message"), error: document.querySelector("#message-error"), empty: "Please enter a message." }
+  ];
   const status = document.querySelector("#form-status");
 
-  if (!formIsValid) {
-    status.textContent = "Please correct the highlighted fields.";
-    const firstInvalidField = fields.find((field) =>
-      field.input.getAttribute("aria-invalid") === "true"
-    );
-    firstInvalidField.input.focus();
-    return;
+  function validateField(field) {
+    const value = field.input.value.trim();
+    let message = "";
+
+    if (!value) {
+      message = field.empty;
+    } else if (field.input.type === "email" && !field.input.validity.valid) {
+      message = "Please enter a valid email address.";
+    }
+
+    field.error.textContent = message;
+    field.input.setAttribute("aria-invalid", String(Boolean(message)));
+    return message === "";
   }
 
-  status.textContent = "Thank you! Your form passed validation.";
-  contactForm.reset();
   fields.forEach((field) => {
-    field.error.textContent = "";
-    field.input.setAttribute("aria-invalid", "false");
+    field.input.addEventListener("input", () => {
+      validateField(field);
+      status.textContent = "";
+    });
   });
-});
 
-// 3. Optional bonus: load a random cat fact from a free public API.
-const factButton = document.querySelector("#fact-button");
-const factStatus = document.querySelector("#fact-status");
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const valid = fields.map(validateField).every(Boolean);
 
-factButton.addEventListener("click", async () => {
-  factButton.disabled = true;
-  factStatus.textContent = "Loading a cat fact...";
-
-  try {
-    const response = await fetch("https://catfact.ninja/fact");
-    if (!response.ok) {
-      throw new Error("The fact service is unavailable.");
+    if (!valid) {
+      status.textContent = "Please correct the highlighted fields.";
+      const firstInvalid = fields.find((field) => field.input.getAttribute("aria-invalid") === "true");
+      firstInvalid.input.focus();
+      return;
     }
 
-    const data = await response.json();
-    if (!data.fact) {
-      throw new Error("No fact was returned.");
-    }
-
-    factStatus.textContent = data.fact;
-  } catch (error) {
-    factStatus.textContent = "Sorry, a cat fact could not be loaded. Please try again.";
-  } finally {
-    factButton.disabled = false;
-  }
-});
+    status.textContent = "Thank you! Your form passed validation.";
+    contactForm.reset();
+    fields.forEach((field) => {
+      field.error.textContent = "";
+      field.input.setAttribute("aria-invalid", "false");
+    });
+  });
+}
